@@ -1,5 +1,6 @@
 // Settings: rating criteria per kind of book, theme colours, backup and import, leaving this device.
 import { S, write, setKey, importLibrary } from "./api.js";
+import { importKindle } from "./kindle-import.js";
 import { esc, KINDS, today, toast, LEATHER, THEME_DEFAULTS, MODERN, MODERN_THEME_DEFAULTS, themeColor, look, applyLook } from "./util.js";
 
 const swatches = () => (look() === "moderno"
@@ -35,7 +36,8 @@ export function renderSettings(view) {
         </fieldset>`).join("")}</div>` : `<p class="hint">Nenhum livro tem tema ainda.</p>`}
 
       <h2 class="label"><span>Kindle</span></h2>
-      <p class="hint">Os grifos do Kindle entram pela página <a href="#/destaques">Destaques</a>, com o arquivo My Clippings.txt do aparelho.</p>
+      <p class="hint">Escolha o arquivo My Clippings.txt, que fica na pasta documents do Kindle ligado ao computador pelo cabo. Os grifos aparecem na página <a href="#/destaques">Destaques</a> e dentro de cada livro.</p>
+      <label class="brass file-btn">Importar do Kindle<input type="file" accept=".txt,text/plain" data-act="kindle" hidden></label>
 
       <h2 class="label"><span>Cópia de segurança</span></h2>
       <p class="hint">Baixa um arquivo com todos os livros, leituras, anotações e metas.</p>
@@ -71,6 +73,11 @@ export function renderSettings(view) {
     applyLook(b.dataset.look);
     renderSettings(view);
     await write("set", "config/ui", { ...(S.config.ui || {}), look: b.dataset.look }).catch(() => {});
+  };
+  view.querySelector('[data-act="kindle"]').onchange = (e) => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (f) importKindle(f);
   };
   view.querySelector('[data-act="backup"]').onclick = () => {
     const { books, reads, notes, goals, config } = S;
