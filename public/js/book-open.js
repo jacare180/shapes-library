@@ -6,8 +6,21 @@ import { esc, leather, inkOn, reducedMotion } from "./util.js";
 
 const EASE = "cubic-bezier(.4,.1,.2,1)";
 
+// The space left by the iPhone's status bar and home bar, from the --safe-* properties in style.css.
+function safeArea() {
+  const cs = getComputedStyle(document.documentElement);
+  return { top: parseFloat(cs.getPropertyValue("--safe-top")) || 0, bottom: parseFloat(cs.getPropertyValue("--safe-bottom")) || 0 };
+}
+
+// Where the middle of the free screen is, below the status bar and above the home bar.
+export function centreY(single) {
+  const { top, bottom } = safeArea();
+  return top + (innerHeight - top - bottom) / 2 + (single ? 0 : 20);
+}
+
 export function pageSize() {
-  const vw = innerWidth, vh = innerHeight;
+  const { top, bottom } = safeArea();
+  const vw = innerWidth, vh = innerHeight - top - bottom;
   const single = vw < 760;
   if (single) {
     const W = Math.min(vw - 20, 480);
@@ -48,7 +61,7 @@ const run = (el, frames, opts) => el.animate(frames, { fill: "forwards", easing:
 // fill(spread) writes the pages; they fade in over the 3D book once it lies open.
 export async function openBook(layer, book, spineEl, fill) {
   const { single, W, H } = pageSize();
-  const cx = innerWidth / 2, cy = innerHeight / 2 + (single ? 0 : 20);
+  const cx = innerWidth / 2, cy = centreY(single);
   const r = spineEl?.getBoundingClientRect();
   const fromShelf = r && r.width > 0 && !reducedMotion();
   const s = fromShelf ? r.height / H : 1;
@@ -104,7 +117,7 @@ export function relayout(layer) {
   const a = layer.bookAnim, spread = layer.querySelector(".spread");
   if (!a || !spread) return false;
   const { single, W, H } = pageSize();
-  const cx = innerWidth / 2, cy = innerHeight / 2 + (single ? 0 : 20);
+  const cx = innerWidth / 2, cy = centreY(single);
   const restX = single ? cx - W / 2 : cx, top = cy - H / 2;
   const changed = spread.classList.contains("single") !== single;
   spread.classList.toggle("single", single);
