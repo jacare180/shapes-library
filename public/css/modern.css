@@ -5,6 +5,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V3 · weakest: V, it keeps the classic layout by request; the shelf, now pale oak on white with flat modern spines, carries the change */
 /* Hallmark · waive 11 · the spine lifts and lightens on hover · the owner asked that every spine on the shelf keeps both, lifting and lightening */
 /* Hallmark · waive 39b · a spine is a button as tall as its book · each spine on the shelf is the book itself, so its height is the book's and not a control size */
+/* Hallmark · waive 49b · a book title wraps on a narrow phone · the title of a book on the highlights page is a real phrase, never cut, two lines at most */
 /* Hallmark · waive 22 · ink and greys at zero chroma · the paper and its ink stay hueless so the spines carry the colour of the shelf */
 /* Hallmark · dismissed plank · the owner asked for a pale wood shelf under the spines; it stays one flat oak, no grain and no gradient */
 /* Hallmark · dismissed 23 · the teal only marks small pieces: the ribbon in a book, the rating dots and the progress bars */
@@ -306,6 +307,29 @@ html[data-theme="moderno"] .door input { border: var(--rule-hair) solid var(--co
 html[data-theme="moderno"] .door-msg { font-style: normal; color: var(--color-error); }
 html[data-theme="moderno"] .toast { border-radius: var(--radius-control); background: var(--color-ink); color: var(--color-paper); box-shadow: var(--shadow-card); }
 html[data-theme="moderno"] .toast.bad { background: var(--color-error); color: var(--color-paper); }
+
+/* ---------- highlights and the Kindle sorting card ---------- */
+html[data-theme="moderno"] .hl-head h1 { font: var(--display-weight) var(--text-3xl)/1.05 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); text-shadow: none; }
+html[data-theme="moderno"] .hl-how { color: var(--color-muted); font-size: var(--text-sm); }
+html[data-theme="moderno"] .hl-how summary { color: var(--color-ink); font-weight: 600; }
+html[data-theme="moderno"] .hl-random { border-radius: var(--radius-card); background: var(--color-paper-2); box-shadow: none; border: var(--rule-hair) solid var(--color-rule); }
+html[data-theme="moderno"] .hl-random blockquote { font: var(--display-weight) var(--text-xl)/1.3 var(--font-display); letter-spacing: -0.02em; font-style: normal; }
+html[data-theme="moderno"] .hl-random figcaption a, html[data-theme="moderno"] .hl-meta a, html[data-theme="moderno"] .hl-all a { color: var(--color-ink); font-weight: 600; }
+html[data-theme="moderno"] .hl-tools select { min-height: 40px; border-color: var(--color-muted); border-radius: var(--radius-control); background: var(--color-paper); color: var(--color-ink); }
+html[data-theme="moderno"] .hl-book { border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); border-top: 5px solid var(--c); border-left-width: var(--rule-hair); }
+html[data-theme="moderno"] .hl-book h2 { font: var(--display-weight) var(--text-xl) var(--font-display); letter-spacing: var(--tracking-display); }
+html[data-theme="moderno"] .hl-book h2 small { font: 400 var(--text-sm) var(--font-body); }
+html[data-theme="moderno"] :is(.hl blockquote, .t-body blockquote) { font-style: normal; border-left-color: var(--color-accent); }
+html[data-theme="moderno"] .hl-note span { color: var(--color-ink); }
+html[data-theme="moderno"] :is(.hl-more summary, .t-same summary) { color: var(--color-ink); font-weight: 600; }
+html[data-theme="moderno"] .t-card { border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+html[data-theme="moderno"] .t-card[data-lean="right"] { box-shadow: var(--shadow-card), inset 0 0 0 2px var(--color-accent); }
+html[data-theme="moderno"] .t-card[data-lean="left"] { box-shadow: var(--shadow-card), inset 0 0 0 2px var(--color-muted); }
+html[data-theme="moderno"] .t-cover { border-radius: 3px 8px 8px 3px; background: var(--c); }
+html[data-theme="moderno"] .t-cover span { color: var(--t, var(--color-paper)); font: 600 var(--text-xs)/1.15 var(--font-body); }
+html[data-theme="moderno"] .t-body h3 { font: var(--display-weight) var(--text-xl)/1.1 var(--font-display); letter-spacing: var(--tracking-display); }
+html[data-theme="moderno"] .t-actions button:not(.brass) { border-radius: var(--radius-control); border-color: var(--color-rule); background: var(--color-paper-2); font-weight: 600; }
+html[data-theme="moderno"] :is(.t-pick select, .t-pick button) { min-height: 40px; border-color: var(--color-muted); border-radius: var(--radius-control); }
 
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="moderno"] .spine, html[data-theme="moderno"] .brass { transition: none; }

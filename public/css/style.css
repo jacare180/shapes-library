@@ -512,6 +512,61 @@ main .hint { color: var(--cream-dim); }
 .months b { font: 700 15px var(--display); color: var(--gold); min-height: 18px; }
 .months span { font-size: 13px; font-variant: small-caps; color: var(--cream-dim); padding-bottom: 6px; }
 
+/* ---------- highlights (Kindle) ---------- */
+.highlights { max-width: 980px; margin: 0 auto; }
+.hl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.hl-head h1 { font: 700 46px var(--display); color: var(--gold); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+.hl-how { margin: 16px 0 8px; color: var(--cream-dim); font-size: 16px; }
+.hl-how summary { cursor: pointer; color: var(--cream); }
+.hl-how ol { margin-top: 8px; padding-left: 20px; display: grid; gap: 4px; }
+.hl-random { margin: 24px 0; padding: 28px 32px; border-radius: 4px; background: var(--paper); color: var(--ink); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45); }
+.hl-random blockquote { font: italic 500 26px/1.35 var(--display); }
+.hl-random figcaption { margin-top: 12px; color: var(--ink-soft); }
+.hl-random figcaption a { color: var(--accent); font-weight: 600; }
+.hl-random .linkish { margin-top: 12px; }
+.hl-tools { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px; }
+.hl-tools select { padding: 8px 12px; border-radius: 20px; border: 1px solid #5a4029; background: rgba(0, 0, 0, 0.3); color: var(--cream); }
+.hl-book { margin-top: 28px; padding: 20px 24px; border-radius: 4px; background: var(--paper); color: var(--ink); border-left: 6px solid var(--c); }
+.hl-book h2 { font: 700 24px var(--display); }
+.hl-book h2 a { color: var(--ink); text-decoration: none; }
+.hl-book h2 small { font: 400 15px var(--text); color: var(--ink-soft); }
+.hls { list-style: none; padding: 0; margin: 0; }
+.hl { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.hl:last-child { border-bottom: 0; }
+.hl blockquote { padding-left: 14px; border-left: 2px solid var(--accent); font-style: italic; }
+.hl-note { margin-top: 6px; font-size: 15px; color: var(--ink-soft); }
+.hl-note span { color: var(--accent); font-weight: 600; margin-right: 4px; }
+.hl-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+.hl-meta a { color: var(--accent); }
+.hl-more summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 15px; }
+.hl-all { margin-top: 10px; font-size: 15px; }
+.hl-all a { color: var(--accent); }
+
+/* the sorting card for a Kindle book not on the shelf yet */
+.triage { display: grid; gap: 12px; }
+.t-count { font-size: 14px; color: var(--ink-soft); }
+.t-card { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 16px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); box-shadow: 0 10px 24px rgba(40, 25, 10, 0.18); touch-action: pan-y; cursor: grab; user-select: none; }
+.t-card:focus-visible { outline: 2px solid var(--accent); }
+.t-card[data-lean="right"] { box-shadow: 0 10px 24px rgba(40, 25, 10, 0.18), inset 0 0 0 2px var(--ok); }
+.t-card[data-lean="left"] { box-shadow: 0 10px 24px rgba(40, 25, 10, 0.18), inset 0 0 0 2px var(--accent); }
+.t-cover { height: 128px; border-radius: 2px 6px 6px 2px; background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent 12%), var(--c); display: grid; place-items: center; padding: 8px; }
+.t-cover span { color: var(--paper); font: 600 13px/1.15 var(--display); text-align: center; overflow: hidden; max-height: 100%; }
+.t-body h3 { font: 700 22px/1.15 var(--display); }
+.t-stats { margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
+.t-body blockquote { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--accent); font-style: italic; font-size: 15px; }
+.t-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.t-actions button { min-height: 44px; padding: 6px 8px; font-size: 15px; }
+.t-actions button:not(.brass) { border: 1px solid var(--rule); border-radius: 3px; background: none; color: var(--ink); }
+.t-same summary { cursor: pointer; font-size: 15px; color: var(--accent); }
+.t-pick { display: flex; gap: 8px; margin-top: 8px; }
+.t-pick select { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid var(--field-edge); border-radius: 3px; background: var(--paper); }
+.t-pick button { padding: 6px 14px; border: 1px solid var(--field-edge); border-radius: 3px; background: none; }
+@media (max-width: 520px) {
+  .t-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-card { grid-template-columns: 64px minmax(0, 1fr); }
+  .t-cover { height: 96px; }
+}
+
 /* ---------- settings ---------- */
 .theme-colors { display: grid; gap: 10px; }
 .theme-row { border: 0; padding: 0; }

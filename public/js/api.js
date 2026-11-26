@@ -39,7 +39,7 @@ export function loadCache() {
   if (c) { Object.assign(S, c, { loaded: true }); setThemeColors(S.config?.themeColors, S.config?.themeColorsModern); emit(); }
 }
 
-async function call(path, opts = {}) {
+export async function call(path, opts = {}) {
   const r = await fetch(`/api/${path}`, { ...opts, headers: { "content-type": "application/json", "x-library-key": getKey(), ...opts.headers } });
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(body.error || r.status), { status: r.status });

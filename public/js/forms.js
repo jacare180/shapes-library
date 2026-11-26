@@ -49,7 +49,7 @@ function readForm(form) {
   };
 }
 
-function open(html) {
+export function open(html) {
   const m = modal();
   m.innerHTML = `<div class="card">${html}<button class="x" type="button" aria-label="Fechar">×</button></div>`;
   m.querySelector(".x").onclick = () => m.close();

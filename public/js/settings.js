@@ -34,6 +34,9 @@ export function renderSettings(view) {
           <div class="swatches">${swatches().map((c) => `<label><input type="radio" name="tc-${esc(t)}" value="${c}" ${themeColor(t) === c ? "checked" : ""}><span style="--c:${c}"></span></label>`).join("")}</div>
         </fieldset>`).join("")}</div>` : `<p class="hint">Nenhum livro tem tema ainda.</p>`}
 
+      <h2 class="label"><span>Kindle</span></h2>
+      <p class="hint">Os grifos do Kindle entram pela página <a href="#/destaques">Destaques</a>, com o arquivo My Clippings.txt do aparelho.</p>
+
       <h2 class="label"><span>Cópia de segurança</span></h2>
       <p class="hint">Baixa um arquivo com todos os livros, leituras, anotações e metas.</p>
       <button type="button" class="brass" data-act="backup">Baixar cópia (JSON)</button>

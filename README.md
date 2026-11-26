@@ -25,6 +25,7 @@ Abra http://localhost:8787/?k=teste
 - Animação: o livro sai da estante, gira, a capa abre e mostra as páginas; ao fechar, volta para o mesmo lugar
 - Ficha: situação, datas, progresso por página ou em % (como no Kindle), notas de 1 a 5 por critério com média, nota geral, resenha, releituras
 - Anotações: citação, reflexão ou resumo, com página
+- Destaques do Kindle: importar o My Clippings.txt, triagem dos livros novos, página com todos os grifos e seção em cada livro
 - Novo livro pela busca (Google Books e Open Library) ou à mão; editar dados, cor da lombada, temas
 - Completar pelo catálogo: traz capa, páginas, ano e ISBN para um livro já na estante (só os campos que você marcar)
 - Procurar na estante por título, autor, tema ou #ideia

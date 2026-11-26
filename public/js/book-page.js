@@ -2,6 +2,8 @@
 import { S, write, readsOf, currentRead, notesOf, bookById, criteriaFor, newRead, progressOf, ideasOf } from "./api.js";
 import { esc, rid, today, fmtDate, avg, fmtScore, STATUS, KINDS, NOTE_TYPES, leather } from "./util.js";
 import { turnPage } from "./book-open.js";
+import { highlightsOf } from "./kindle.js";
+import { highlightHTML } from "./highlights.js";
 
 let ctx = null; // { spread, bookId, onEdit, onClose, onDeleted }
 
@@ -130,9 +132,20 @@ function drawLeft() {
     </footer>`;
 }
 
+// Highlights brought from the Kindle, in the order they appear in the book; long lists start folded.
+function kindleHTML(b) {
+  const hs = highlightsOf(b.id);
+  if (!hs.length) return "";
+  const first = hs.slice(0, 8), rest = hs.slice(8);
+  return `<h2 class="sect">Destaques do Kindle <small>${hs.length}</small></h2>
+    <ol class="hls">${first.map((h) => highlightHTML(h)).join("")}</ol>
+    ${rest.length ? `<details class="hl-more"><summary>Ver os outros ${rest.length}</summary><ol class="hls">${rest.map((h) => highlightHTML(h)).join("")}</ol></details>` : ""}
+    <p class="hl-all"><a href="#/destaques">Todos os destaques</a></p>`;
+}
+
 function drawRight() {
   const b = bookById(ctx.bookId);
-  const notes = notesOf(b.id).sort((x, y) => (x.page || 1e9) - (y.page || 1e9) || (x.createdAt || 0) - (y.createdAt || 0));
+  const notes = notesOf(b.id).filter((n) => n.type !== "destaque").sort((x, y) => (x.page || 1e9) - (y.page || 1e9) || (x.createdAt || 0) - (y.createdAt || 0));
   ctx.spread.querySelector(".leaf.right").innerHTML = `
     <h2 class="sect first">Anotações <small>${notes.length || ""}</small></h2>
     <form class="note-form" autocomplete="off">
@@ -152,7 +165,8 @@ function drawRight() {
           <p>${esc(n.text).replace(/\n/g, "<br>")}</p>
           <div class="n-act"><button type="button" data-act="del-note">Apagar</button></div>
         </li>`).join("") || `<li class="empty">Nenhuma anotação ainda. As margens estão esperando.</li>`}
-    </ol>`;
+    </ol>
+    ${kindleHTML(b)}`;
   ctx.spread.querySelector(".note-form").addEventListener("submit", onNote);
 }
 

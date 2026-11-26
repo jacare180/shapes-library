@@ -6,6 +6,7 @@ import { fillSpread, clearSpread, redrawIfIdle } from "./book-page.js";
 import { newBookDialog, editBookDialog, catalogDialog } from "./forms.js";
 import { renderGoals } from "./goals.js";
 import { renderSettings } from "./settings.js";
+import { renderHighlights } from "./highlights.js";
 
 const view = $("#view");
 const layer = $("#book-layer");
@@ -54,11 +55,12 @@ async function start() {
   moveNotesToFields().then((n) => { if (n && $(".shelves", view)) fillShelves(view, filter); }).catch(() => {});
 }
 
-// ---------- routes: #/  #/livro/<id>  #/metas  #/ajustes ----------
+// ---------- routes: #/  #/livro/<id>  #/destaques  #/metas  #/ajustes ----------
 function route() {
   const [, page = "", id] = location.hash.split("/");
   $$("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === (page === "livro" || !page ? "estante" : page)));
   if (page === "metas") { shut(); return renderGoals(view); }
+  if (page === "destaques") { shut(); return renderHighlights(view); }
   if (page === "ajustes") { shut(); return renderSettings(view); }
   if (!$(".shelves", view)) renderShelves(view, filter);
   else fillShelves(view, filter);
@@ -128,7 +130,7 @@ view.addEventListener("click", (e) => {
   if (add) newBookDialog(add.dataset.add, () => fillShelves(view, filter));
 });
 view.addEventListener("input", (e) => {
-  if (!e.target.matches(".find")) return;
+  if (!e.target.matches(".shelf-head .find")) return; // the highlights page has a search box of its own
   filter = e.target.value;
   fillShelves(view, filter);
 });
